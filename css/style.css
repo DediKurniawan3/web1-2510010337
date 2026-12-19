@@ -434,3 +434,9 @@ input[type="checkbox"] {
   }
 }
 
+
+
+/* Pastikan elemen dengan atribut hidden tetap tersembunyi. */
+[hidden] {
+  display: none !important;
+}
