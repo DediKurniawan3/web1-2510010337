@@ -16,7 +16,7 @@ if (!form || !hasilPesan || !ringkasan || !tautanWa) {
 } else {
 
 // Nomor WhatsApp toko (ganti dengan nomor toko sebenarnya)
-const NOMOR_TOKO = "6283159700758";
+const NOMOR_TOKO = "6285248459889";
 
 // 1. Aturan validasi
 const aturan = {
