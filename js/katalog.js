@@ -4,73 +4,8 @@
    Website Sasirangan Banua
    ========================================================= */
 
-// 1. Data katalog produk
-const katalog = [
-  {
-    id: 1,
-    nama: "Kain Motif Gigi Haruan",
-    kategori: "kain",
-    harga: 185000,
-    gambar: "img/gigi-haruan.svg",
-    deskripsi: "Kain katun bermotif zig-zag khas Banjar."
-  },
-  {
-    id: 2,
-    nama: "Kain Motif Kambang Kacang",
-    kategori: "kain",
-    harga: 175000,
-    gambar: "img/kambang-kacang.svg",
-    deskripsi: "Motif bunga kacang yang melambangkan kerukunan."
-  },
-  {
-    id: 3,
-    nama: "Selendang Iris Pudak",
-    kategori: "aksesoris",
-    harga: 120000,
-    gambar: "img/iris-pudak.svg",
-    deskripsi: "Selendang ringan dengan motif khas Banjar."
-  },
-  {
-    id: 4,
-    nama: "Kemeja Sasirangan Pria",
-    kategori: "pakaian",
-    harga: 250000,
-    gambar: "img/gigi-haruan.svg",
-    deskripsi: "Kemeja pria dengan motif sasirangan modern."
-  },
-  {
-    id: 5,
-    nama: "Gamis Sasirangan Wanita",
-    kategori: "pakaian",
-    harga: 350000,
-    gambar: "img/kambang-kacang.svg",
-    deskripsi: "Gamis elegan dengan sentuhan budaya Banjar."
-  },
-  {
-    id: 6,
-    nama: "Tas Sasirangan",
-    kategori: "aksesoris",
-    harga: 95000,
-    gambar: "img/iris-pudak.svg",
-    deskripsi: "Tas cantik berbahan kain sasirangan."
-  },
-  {
-    id: 7,
-    nama: "Kain Motif Bayam Raja",
-    kategori: "kain",
-    harga: 200000,
-    gambar: "img/gigi-haruan.svg",
-    deskripsi: "Kain tradisional dengan motif Bayam Raja."
-  },
-  {
-    id: 8,
-    nama: "Syal Sasirangan",
-    kategori: "aksesoris",
-    harga: 85000,
-    gambar: "img/kambang-kacang.svg",
-    deskripsi: "Syal lembut dengan motif tradisional."
-  }
-];
+// 1. Data katalog dimuat dari file JSON
+let katalog = [];
 
 // 2. Mengambil elemen HTML
 const daftarKatalog = document.querySelector("#daftar-katalog");
@@ -184,5 +119,27 @@ tombolFilter.forEach((tombol) => {
   });
 });
 
-// 10. Tampilkan semua produk pertama kali
-tampilkanKatalog(katalog);
+// 10. Memuat katalog menggunakan Fetch API
+async function muatKatalog() {
+    infoJumlah.textContent = "Memuat katalog...";
+
+    try {
+        const respons = await fetch("data/katalog.json");
+
+        if (!respons.ok) {
+            throw new Error(`Gagal memuat katalog (HTTP ${respons.status})`);
+        }
+
+        katalog = await respons.json();
+
+        tampilkanKatalog(katalog);
+
+    } catch (galat) {
+        console.error("Gagal memuat katalog:", galat);
+
+        infoJumlah.textContent =
+            "Maaf, katalog gagal dimuat. Periksa koneksi Anda lalu muat ulang halaman.";
+    }
+}
+
+muatKatalog();
