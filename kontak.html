@@ -3,91 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Katalog kain dan busana Sasirangan khas Banjarmasin karya
-        pengrajin lokal.">
-    <title>Sasirangan Banua | Kain Khas Banjar</title>
+    <meta name="description" content="Formulir pemesanan produk Sasirangan Banua khas Banjarmasin.">
+    <title>Pesan Produk | Sasirangan Banua</title>
+
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/form.js" defer></script>
 </head>
+
 <body>
+
     <!-- ========== HEADER & NAVIGASI ========== -->
     <header class="header-situs">
-        <p class="logo"><a href="index.html">Sasirangan Banua</a></p>
+        <p class="logo">
+            <a href="index.html">Sasirangan Banua</a>
+        </p>
+
         <nav aria-label="Navigasi utama">
             <ul class="menu">
-                <li><a href="index.html" aria-current="page">Beranda</a></li>
+                <li><a href="index.html">Beranda</a></li>
                 <li><a href="index.html#katalog">Katalog</a></li>
                 <li><a href="index.html#tentang">Tentang</a></li>
                 <li><a href="kontak.html" aria-current="page">Pesan</a></li>
             </ul>
-        </nav>  
+        </nav>
     </header>
 
+    <!-- ========== KONTEN UTAMA ========== -->
     <main>
-    <section class="bagian" id="pesan">
-        <h1>Formulir Pemesanan</h1>
-        <p>Isi formulir berikut. Kolom bertanda <strong>*</strong> wajib diisi.</p>
 
-        <form id="form-pesan" class="form-pesan" action="#" method="get">
-            <div class="kolom">
-                <label for="nama">Nama lengkap *</label>
-                <input type="text" id="nama" name="nama" required minlength="3" autocomplete="name">
-            </div>
+        <section class="bagian" id="pesan">
 
-            <div class="kolom">
-                <label for="wa">Nomor WhatsApp *</label>
-                <input type="tel" id="wa" name="wa" required pattern="08[0-9]{8,11}"
-                    placeholder="Contoh: 081234567890" autocomplete="tel">
-            </div>
+            <h1>Formulir Pemesanan</h1>
 
-            <div class="kolom">
-                <label for="email">Surel</label>
-                <input type="email" id="email" name="email" autocomplete="email">
-            </div>
+            <p>
+                Silakan isi formulir berikut untuk melakukan pemesanan
+                produk Sasirangan Banua. Kolom bertanda
+                <strong>*</strong> wajib diisi.
+            </p>
 
-            <div class="kolom">
-                <label for="produk">Produk yang dipesan *</label>
-                <select id="produk" name="produk" required>
-                    <option value="">-- Pilih produk --</option>
-                    <option>Kain Motif Gigi Haruan</option>
-                    <option>Kain Motif Kambang Kacang</option>
-                    <option>Selendang Iris Pudak</option>
-                    <option>Kemeja Bayam Raja</option>
-                    <option>Tas Naga Balimbur</option>
-                    <option>Gamis Ombak Sinapur Karang</option>
-                </select>
-            </div>
+            <!-- ========== FORM PEMESANAN ========== -->
+            <form id="form-pesan" class="form-pesan" novalidate>
 
-            <div class="kolom">
-                <label for="jumlah">Jumlah *</label>
-                <input type="number" id="jumlah" name="jumlah" min="1" max="50" value="1" required>
-            </div>
-
-            <fieldset>
-                <legend>Metode pengambilan *</legend>
-                    <label><input type="radio" name="pengambilan" value="Ambil di galeri" checked> Ambil di galeri</label>
-                    <label><input type="radio" name="pengambilan" value="Dikirim ke alamat"> Dikirim ke alamat</label>
-                </fieldset>
-
+                <!-- Nama -->
                 <div class="kolom">
-                    <label for="catatan">Catatan tambahan</label>
-                    <textarea id="catatan" name="catatan" rows="4" maxlength="300"
-                        placeholder="Contoh: ukuran L, warna dominan merah"></textarea>
+                    <label for="nama">Nama lengkap *</label>
+
+                    <input
+                        type="text"
+                        id="nama"
+                        name="nama"
+                        required
+                        minlength="3"
+                        autocomplete="name"
+                        placeholder="Masukkan nama lengkap"
+                        aria-describedby="error-nama"
+                    >
+
+                    <p class="pesan-error" id="error-nama"></p>
                 </div>
 
-                <label class="cek">
-                    <input type="checkbox" id="setuju" name="setuju" required>
-                    Saya setuju data ini hanya dipakai untuk memproses pesanan.
-                </label>
+                <!-- Nomor WhatsApp -->
+                <div class="kolom">
+                    <label for="wa">Nomor WhatsApp *</label>
 
-                <button type="submit" class="tombol">Kirim Pesanan</button>
+                    <input
+                        type="tel"
+                        id="wa"
+                        name="wa"
+                        required
+                        pattern="08[0-9]{8,11}"
+                        placeholder="Contoh: 081234567890"
+                        autocomplete="tel"
+                        aria-describedby="error-wa"
+                    >
+
+                    <p class="pesan-error" id="error-wa"></p>
+                </div>
+
+                <!-- Email -->
+                <div class="kolom">
+                    <label for="email">Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="email"
+                        placeholder="Contoh: nama@email.com"
+                        aria-describedby="error-email"
+                    >
+
+                    <p class="pesan-error" id="error-email"></p>
+                </div>
+
+                <!-- Pilihan Produk -->
+                <div class="kolom">
+                    <label for="produk">Produk yang dipesan *</label>
+
+                    <select
+                        id="produk"
+                        name="produk"
+                        required
+                        aria-describedby="error-produk"
+                    >
+                        <option value="">-- Pilih produk --</option>
+                        <option value="Kain Motif Gigi Haruan">
+                            Kain Motif Gigi Haruan
+                        </option>
+                        <option value="Kain Motif Kambang Kacang">
+                            Kain Motif Kambang Kacang
+                        </option>
+                        <option value="Kain Motif Bayam Raja">
+                            Kain Motif Bayam Raja
+                        </option>
+                        <option value="Selendang Iris Pudak">
+                            Selendang Iris Pudak
+                        </option>
+                        <option value="Kemeja Bayam Raja">
+                            Kemeja Bayam Raja
+                        </option>
+                        <option value="Tas Naga Balimbur">
+                            Tas Naga Balimbur
+                        </option>
+                        <option value="Gamis Ombak Sinapur Karang">
+                            Gamis Ombak Sinapur Karang
+                        </option>
+                    </select>
+
+                    <p class="pesan-error" id="error-produk"></p>
+                </div>
+
+                <!-- Jumlah -->
+                <div class="kolom">
+                    <label for="jumlah">Jumlah pesanan *</label>
+
+                    <input
+                        type="number"
+                        id="jumlah"
+                        name="jumlah"
+                        min="1"
+                        max="50"
+                        value="1"
+                        required
+                        aria-describedby="error-jumlah"
+                    >
+
+                    <p class="pesan-error" id="error-jumlah"></p>
+                </div>
+
+                <!-- Metode Pengambilan -->
+                <div class="kolom">
+                    <label for="pengambilan">Metode pengambilan *</label>
+
+                    <select
+                        id="pengambilan"
+                        name="pengambilan"
+                        required
+                    >
+                        <option value="Ambil di galeri">
+                            Ambil di galeri
+                        </option>
+                        <option value="Dikirim ke alamat">
+                            Dikirim ke alamat
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Catatan -->
+                <div class="kolom">
+                    <label for="catatan">Catatan tambahan</label>
+
+                    <textarea
+                        id="catatan"
+                        name="catatan"
+                        rows="4"
+                        maxlength="300"
+                        placeholder="Contoh: ukuran L, warna dominan merah"
+                    ></textarea>
+                </div>
+
+                <!-- Persetujuan -->
+                <div class="kolom">
+                    <label class="cek">
+                        <input
+                            type="checkbox"
+                            id="setuju"
+                            name="setuju"
+                            required
+                            aria-describedby="error-setuju"
+                        >
+
+                        Saya setuju data ini hanya dipakai
+                        untuk memproses pesanan.
+                    </label>
+
+                    <p class="pesan-error" id="error-setuju"></p>
+                </div>
+
+                <!-- Tombol Kirim -->
+                <button type="submit" class="tombol">
+                    Kirim Pesanan
+                </button>
+
             </form>
+
+            <!-- ========== RINGKASAN PESANAN ========== -->
+            <div id="hasil-pesan" class="hasil-pesan" hidden>
+
+                <h2>Ringkasan Pesanan</h2>
+
+                <pre id="ringkasan"></pre>
+
+                <a
+                    id="tautan-wa"
+                    class="tombol"
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Lanjutkan ke WhatsApp
+                </a>
+
+            </div>
+
         </section>
+
     </main>
 
-    <!--================ FOOTER ================-->
+    <!-- ========== FOOTER ========== -->
     <footer class="footer-situs">
-        <p>&copy; 2026 Sasirangan Banua &middot; Kampung Sasirangan, Banjarmasin</p>
-        <p>Dibuat oleh Dedi Kurniawan (2510010337) &middot; Praktikum Pemrograman Web I/1 UNISKA MAB</p>
+
+        <p>
+            &copy; 2026 Sasirangan Banua
+            &middot; Kampung Sasirangan, Banjarmasin
+        </p>
+
+        <p>
+            Dibuat oleh Dedi Kurniawan (2510010337)
+            &middot; Praktikum Pemrograman Web I/1 UNISKA MAB
+        </p>
+
     </footer>
+
 </body>
 </html>
